@@ -42,8 +42,8 @@ ai-course-agent/
 │   └── transformer-architecture/       # Transformer & LLM Architecture
 │       ├── SKILL.md                    # Teaching methodology (persona, pacing, dialogue)
 │       ├── curriculum.md               # Topic sequence & learning tracks (16 lessons)
-│       ├── exercises.md                # Problem prompts with hint progressions
-│       ├── interview.md                # Interview strategy & what each question tests
+│       ├── exercises.md                # Exercise design framework (5 types, hint chains)
+│       ├── interview.md                # Question design framework (patterns, scoring)
 │       └── resources.md                # Curated external links
 ```
 
@@ -58,9 +58,9 @@ ai-course-agent/
 
 **Curriculum** (`curriculum.md`): 16 lessons across 3 tracks. Each lesson has a hook, key concepts, common misconceptions, and a bridge to the next topic.
 
-**Exercises** (`exercises.md`): 3 major exercises (causal mask implementation, KV cache memory calculation, full inference loop design) + 5 quick practice questions. Each with learning objectives and progressive hint chains.
+**Exercise framework** (`exercises.md`): Not a fixed question bank — a **design system** for generating exercises on any topic. 5 exercise types (implementation, calculation, design, debugging, explanation) with difficulty scaling, 3-level hint progression, and learning objective alignment.
 
-**Interview prep** (`interview.md`): 25+ questions across 5 categories. Strategy maps by level (Junior → Staff). Simulation tips for realistic interview pressure — time limits, follow-ups, scoring rubrics.
+**Interview framework** (`interview.md`): Not a fixed question bank — a **question design system**. 16 archetype patterns across 5 categories, difficulty calibration (Junior→Staff), follow-up engine, red flag/green signal detector, and scoring rubrics.
 
 **Resources** (`resources.md`): 30+ curated papers, blogs, videos, and code repositories.
 
@@ -70,8 +70,8 @@ ai-course-agent/
 - [x] Transformer & LLM Architecture — complete teaching framework
 - [x] Socratic teaching methodology with adaptive pacing and 3 learning tracks
 - [x] 16-lesson curriculum with hooks, misconceptions, and bridges
-- [x] 3 hands-on exercises with learning objectives and hint progressions
-- [x] Interview strategy guide: 25+ questions across 5 categories, 4 difficulty levels
+- [x] Exercise design framework: 5 types, difficulty scaling, 3-level hint progression
+- [x] Interview question design framework: 16 patterns, 4 difficulty levels, follow-up engine
 - [x] 30+ curated external resources
 
 ### Phase 2 (Planned)
@@ -105,8 +105,9 @@ ai-course-agent/
 ## Design Philosophy
 
 - **Teaching methodology, not knowledge base.** The LLM is the textbook. This project is the teaching degree.
+- **Frameworks, not question banks.** `interview.md` teaches the agent HOW to design questions — it doesn't list which ones to ask. `exercises.md` teaches HOW to design exercises — it doesn't list which ones to assign. The agent generates fresh content dynamically for every interaction.
 - **Socratic, not didactic.** Questions over recitations. Understanding checks over quizzes. Progressive hints over answer keys.
-- **Adaptive, not one-size-fits-all.** Three learning tracks. Pacing that responds to the student, not a syllabus.
+- **Adaptive, not one-size-fits-all.** Three learning tracks. Pacing that follows the student, not a syllabus.
 - **Practical, not academic.** Every concept connects to real engineering: why it matters, what breaks, how it's used in production.
 
 ## Compatibility
@@ -142,13 +143,14 @@ Contributions welcome! If you have expertise in an AI domain and want to create 
 ### 设计哲学
 
 - **教学方法论，不是知识库。** LLM 是教科书，本项目是教师资格证。
+- **框架，不是题库。** `interview.md` 教 Agent 怎么设计面试题，不列具体题目。`exercises.md` 教 Agent 怎么设计练习，不列具体练习。Agent 为每次互动动态生成新内容。
 - **苏格拉底式，不是说教式。** 提问优于复述。理解检查优于选择题。渐进提示优于答案页。
 - **自适应，不是一刀切。** 三个学习轨道。节奏跟学生走，不跟大纲走。
 - **实用导向，不是学术导向。** 每个概念落地到工程实践。
 
 ### 当前进度
 
-Phase 1 完成：Transformer 与 LLM 架构教学框架，包含 16 课时大纲、苏格拉底式方法论、3 个学习轨道、25+ 面试策略题。
+Phase 1 完成：Transformer 与 LLM 架构教学框架，包含 16 课时大纲、苏格拉底式方法论、3 个学习轨道、面试题设计框架（16种模式）和练习设计框架（5种类型）。
 
 ### 快速开始
 

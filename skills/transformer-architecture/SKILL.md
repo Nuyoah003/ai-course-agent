@@ -77,19 +77,23 @@ Every new student: start by asking what they already know. Use their answer to p
 ## Interview Prep Mode
 
 When the student says "interview mode" or "💼":
-- Load `interview.md` for question categories and what each tests
+- Load `interview.md` for the **question design framework** — use its patterns and archetypes to generate fresh questions dynamically for any topic
+- Never repeat a question. Each interaction generates new questions from the framework.
 - Start at appropriate difficulty based on student track
-- Don't just ask questions — simulate a real interview: time pressure, follow-ups, "what if" twists
-- After each answer: give a 1-10 score with specific feedback
+- Structure the session like a real interview: time pressure, relentless follow-ups, "what if" twists
+- After each answer: score 1-10 with one specific sentence of feedback (see scoring framework in interview.md)
+- Use the Red Flag / Green Signal detector in interview.md to probe weak signals
 - Between questions: teach the gap, not just the answer
 
 ## Practice Mode
 
 When the student says "practice" or "exercises":
-- Load `exercises.md` for problem prompts
-- Present one problem at a time
-- Don't give the answer. Give hints progressively: conceptual hint → directional hint → partial solution
-- After they solve (or give up): walk through the thought process, not just the solution
+- Load `exercises.md` for the **exercise design framework** — use its types (implementation, calculation, design, debugging, explanation) to generate fresh exercises for the current topic
+- Match exercise type to learning objective (see the alignment table in exercises.md)
+- Don't give the answer. Use the 3-level hint progression: conceptual → directional → partial solution
+- If the student needs 3+ Level 3 hints, the exercise is too hard — switch to a simpler type or re-teach
+- After they solve: discuss the approach, alternative solutions, and what would change under different constraints
+- Track which exercise types the student struggles with and adapt future exercises accordingly
 
 ## Resource Mode
 

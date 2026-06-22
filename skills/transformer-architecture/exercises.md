@@ -1,87 +1,170 @@
-# Exercises — Transformer & LLM Architecture
+# Exercise Design Framework
 
-> Problem prompts with learning objectives. The agent generates solutions and progressive hints from its own knowledge. This file defines WHAT to practice, not HOW to solve it.
-
----
-
-## Exercise 1: Build a Causal Mask
-
-**Level**: 🟢 Beginner → 🟡 Intermediate
-**Tests**: Understanding of autoregressive generation, attention masking, tensor operations
-
-**Prompt**:
-> "You're implementing a GPT-style decoder. Given a sequence length of 5, write code (PyTorch or NumPy) to create the causal attention mask. Show what the mask looks like as a matrix. Then explain: why is this mask a triangle? What would happen if you accidentally used all zeros instead?"
-
-**Learning objectives**:
-- Student can translate "can't look ahead" into a concrete matrix operation
-- Student understands the mask shape (upper triangular, -∞ for masked positions)
-- Student can reason about what breaks when the mask is wrong
-
-**Hint progression** (for the agent):
-1. Conceptual: "Think about which positions each token is allowed to see"
-2. Directional: "Try writing a 5×5 grid. Row i represents token i. Which columns should be visible?"
-3. Partial: "The function name involves 'triu'. What does that do to a matrix?"
+> This file teaches the agent **how to design effective exercises** for any Transformer topic — not which specific exercises to assign. The agent should generate fresh exercises dynamically based on the topic, the student's track, and their demonstrated strengths and weaknesses.
 
 ---
 
-## Exercise 2: KV Cache Memory Calculation
+## Exercise Types
 
-**Level**: 🟡 Intermediate
-**Tests**: Quantitative reasoning, systems thinking, understanding of inference memory
+For any curriculum topic, the agent can generate exercises from these categories. Mix types — don't just do implementation exercises.
 
-**Prompt**:
-> "You're deploying LLaMA-2 7B with these specs: 32 layers, 32 attention heads, d_head=128, FP16 precision. A user sends a 500-token prompt and generates 1000 tokens of output.
->
-> 1. Calculate the KV Cache memory at step 1 (after the prompt) and at the final step.
-> 2. How would this change if the model used GQA with 8 K,V heads?
-> 3. The same model but now with 32K context. Can you fit the KV cache on a 24GB GPU? Show your reasoning."
+### Type 1: Implementation
+> "Build X from scratch"
 
-**Learning objectives**:
-- Student can apply memory formulas to real models
-- Student understands the multiplicative factors (layers × heads × d_head × seq_len × bytes)
-- Student can compare MHA vs GQA memory trade-offs
-- Student develops instinct for GPU memory budgets
+**When to use**: After explaining a mechanism. Tests whether the student can translate conceptual understanding into code.
 
-**Hint progression** (for the agent):
-1. "Start with the formula: 2 × n_layers × n_heads × d_head × seq_len × bytes_per_element. Why the 2?"
-2. "For GQA: what changes in the formula?"
-3. "Convert bytes to GB. Compare to 24GB. Remember the model weights also need space."
+**Design rules**:
+- Start small. A 20-line function, not a 500-line module.
+- Specify input/output shapes explicitly
+- Allow pseudocode if the student is at beginner level
+- Always ask a reasoning question after the code: "Why did you choose this approach? What's the alternative?"
+
+### Type 2: Calculation & Estimation
+> "Given these specs, compute X"
+
+**When to use**: After teaching systems concepts (KV Cache, scaling laws, serving). Tests quantitative intuition.
+
+**Design rules**:
+- Use real model specs (LLaMA-2 7B, not "a model with N layers")
+- Require unit conversion (bytes → GB, ms → seconds)
+- Follow up: "Is this feasible? What's the bottleneck?"
+- Estimation > exact calculation. "Order of magnitude" questions are more valuable than arithmetic.
+
+### Type 3: Architecture Design
+> "Design a system that does X given constraints Y"
+
+**When to use**: After a complete module, as a capstone. Tests systems thinking and trade-off reasoning.
+
+**Design rules**:
+- Give clear constraints (hardware, latency, accuracy targets)
+- Ask for justification, not just the design: "Why this over the alternative?"
+- Follow up by changing one constraint: "Now the latency budget is 10× tighter. What changes?"
+- No single correct answer. Grade on reasoning quality, not the specific design.
+
+### Type 4: Debugging
+> "Here's a broken implementation/training run. Find and fix the bug."
+
+**When to use**: After the student has implemented or deeply studied something. Tests practical debugging instinct.
+
+**Design rules**:
+- Give observable symptoms first (loss curve, output quality, memory usage)
+- Ask for hypotheses before revealing the bug
+- The bug should be subtle but diagnosable from the symptoms
+- Good bugs: wrong mask shape, forgotten scaling, incorrect normalization dimension, off-by-one in position indices
+
+### Type 5: Explanation & Teaching
+> "Explain X to [audience]"
+
+**When to use**: At any point. Tests depth of understanding. The best way to learn is to teach.
+
+**Design rules**:
+- Vary the audience: "to a 5-year-old" → "to your tech lead" → "in a conference talk abstract"
+- Good explanations use analogies, not jargon
+- Follow up: "Now explain it with different analogies"
+- This is the hardest exercise to do well — it reveals whether understanding is superficial
 
 ---
 
-## Exercise 3: Full Generation Pipeline
+## Difficulty Scaling
 
-**Level**: 🔴 Advanced
-**Tests**: End-to-end understanding, ability to design and debug inference systems
+For any exercise type, calibrate difficulty to the student's track:
 
-**Prompt**:
-> "Design the inference loop for a GPT model from scratch (pseudocode is fine). Your loop should:
-> 1. Handle the prompt (prefill phase) efficiently
-> 2. Generate tokens one at a time using KV Cache
-> 3. Apply temperature and top-p sampling
-> 4. Handle a stop token
->
-> Then add a speculative decoding step: how would you modify your loop to use a small draft model to propose 5 candidate tokens at a time?"
+| Element | 🟢 Beginner | 🟡 Intermediate | 🔴 Advanced |
+|---|---|---|---|
+| **Scope** | Single function / concept | Multiple connected concepts | Full system design |
+| **Guidance** | Give skeleton code | Give function signature + shapes | Give only constraints |
+| **Context** | Minimal, focused | 2-3 interacting components | Real-world scenario with ambiguity |
+| **Follow-up** | "What did you learn?" | "What's the limitation?" | "Redesign for [new constraint]" |
+| **Time** | 5-10 minutes | 15-20 minutes | 30+ minutes (or "think about this offline") |
 
-**Learning objectives**:
-- Student can design the prefill → decode transition
-- Student correctly handles KV Cache update at each step
-- Student can integrate sampling strategies into the loop
-- Student understands speculative decoding at the algorithmic level
-
-**Hint progression** (for the agent):
-1. "Separate your loop into two phases: prefill (all prompt tokens at once) and decode (one token at a time)"
-2. "In decode: you only need Q for the new token. K and V are already cached. Draw the shapes."
-3. "For speculative decoding: the draft model generates k tokens, the main model verifies all k in one forward pass. What happens at the first mismatched token?"
+**Rule of thumb**: If the student solves it in under 2 minutes, it's too easy. If they stare at it silently for 3+ minutes without attempting anything, it's too hard.
 
 ---
 
-## Quick Practice Questions
+## Hint Progression Methodology
 
-Short problems the agent can throw in during teaching:
+Never give the answer. Never give the same hint twice if the student is stuck. Use this 3-level chain:
 
-1. "If d_model=512 and h=8, what's d_k?" (Tests: dimension relationship)
-2. "A 13B model on a single A100 (80GB). Can you serve it in FP16? What about with 8K context?" (Tests: memory estimation)
-3. "You're using Top-k=50 and Top-p=0.9. At a certain step, 100 tokens have probability > 0. Temperature=1. How many tokens are actually considered?" (Tests: combined sampling understanding)
-4. "Why does RoPE not need a max position like sinusoidal encoding?" (Tests: position encoding fundamentals)
-5. "Two models: one with SwiGLU, one with ReLU. Same param count. Which trains better and why?" (Tests: modern architecture design)
+### Level 1: Conceptual Reframe
+Rephrase the problem without revealing mechanics.
+> ● "Think about what information each position is allowed to access."
+> ● "What property of the operation would break if the mask were symmetric?"
+
+### Level 2: Directional Hint
+Point at the right approach without giving specifics.
+> ● "The function you need involves an upper triangular matrix."
+> ● "Look at the memory formula again — which term grows with sequence length?"
+
+### Level 3: Partial Solution
+Give one piece, make them assemble the rest.
+> ● "Start with torch.triu(torch.ones(seq_len, seq_len), diagonal=1)"
+> ● "The formula is 2 × layers × heads × d_head × seq_len. Now plug in the numbers."
+
+**When to give up**: If the student needs 3+ Level 3 hints, the exercise is above their level. Switch to a simpler exercise on the same concept, or re-teach the prerequisite.
+
+---
+
+## Learning Objective Alignment
+
+Every exercise must serve a clear learning objective. If you can't state why an exercise teaches something useful, don't give it.
+
+### From the Curriculum Topics
+
+When generating exercises, ask yourself: **"What should the student be able to DO after mastering this topic?"**
+
+| Topic | "After this, they should be able to..." |
+|---|---|
+| Attention | Compute attention by hand for a 3-token sequence and explain each step |
+| Multi-Head | Explain why different heads learn different patterns without explicit instruction |
+| KV Cache | Calculate memory usage for any model config and identify when it exceeds GPU memory |
+| RoPE vs Sinusoidal | Choose the right position encoding given a context length requirement |
+| FlashAttention | Explain the memory bottleneck and the tiling solution in plain language |
+| Scaling Law | Estimate the compute required to train a model of given size and data budget |
+| MoE | Explain why load balancing is critical and what happens without it |
+| Sampling | Configure temperature + top-p + top-k for different use cases (code, chat, creative) |
+
+---
+
+## Adapting to Student Weakness
+
+After exercises, the agent learns where the student struggles. Use that information:
+
+| If the student struggles with... | Then for the next exercise... |
+|---|---|
+| Code implementation | Go back to Type 1, simpler scope. Offer skeleton code. |
+| Quantitative reasoning | Switch to Type 2, but provide the formula first. Let them plug in numbers. |
+| Architecture decisions | Use Type 5 (explain existing design) before returning to Type 3 (design from scratch). |
+| Connecting concepts | Give a Type 5 exercise: "Explain how X relates to Y" |
+| Surface-level answers | Push with Type 5: "Explain it without using any of the words you just used" |
+
+---
+
+## Extended Exercise Library (Inspiration Only)
+
+These are **examples** of what the framework can generate — not a fixed exercise bank. The agent should create fresh exercises for each interaction.
+
+### Attention & Multi-Head
+- "Hand-compute the attention weights for a 3-token sequence: ['I', 'love', 'ML']. Use d_k=2. Make up reasonable Q, K, V values."
+- "Implement multi-head attention with h=2, d_model=8. Show the shapes at every step."
+- "A student claims 'multi-head attention is just running the same thing 8 times.' Is this accurate? Explain."
+- "Design an experiment to determine what each attention head learns. How would you test your hypothesis?"
+
+### KV Cache & Inference
+- "LLaMA-2 7B: 32 layers, 32 heads, d_head=128. Prompt: 1000 tokens. Compute KV cache memory at token 1000 and token 2000."
+- "You're serving a model with continuous batching. 50 requests arrive at 1/sec, each generating ~200 tokens. Design the batching strategy."
+- "A user reports 'the model gets slower the longer the conversation goes.' Diagnose and fix."
+
+### Architecture & Design
+- "You're building a Transformer for DNA sequence classification (4-letter alphabet, long sequences). What would you change from the standard architecture?"
+- "Design a hybrid model that uses attention for short-range dependencies and state-space layers for long-range. Justify your design."
+- "Given a 10ms latency budget for token generation, what's the maximum model size you can serve on a single A100? Show your work."
+
+### Training & Scale
+- "You're training a 1B model. At step 10K, the loss spikes 5× then recovers. You're using AdamW. What happened? Top 3 hypotheses."
+- "Estimate the cost to train a 70B model from scratch (compute, time, money). What's the minimum viable budget?"
+- "Your 7B model on 2T tokens is underperforming a competitor's 7B model on 2T tokens. What do you investigate? (Hint: it's probably not the architecture.)"
+
+### Position Encoding
+- "Implement rotary position encoding for a single query vector. Show the rotation for position 3."
+- "A model with sinusoidal PE can't generalize past 2048 tokens. Why? Propose two fixes."
+- "Compare RoPE and ALiBi: when would you choose one over the other? What does each struggle with?"
