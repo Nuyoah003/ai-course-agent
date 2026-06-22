@@ -1,6 +1,6 @@
 # 🤖 AI Course Agent
 
-> Production-ready teaching skills for AI agents — transform expert knowledge into interactive learning experiences.
+> Teaching methodology for AI agents. The LLM has the knowledge — this project gives it the skills to TEACH.
 
 [中文说明](#中文说明) | English
 
@@ -8,29 +8,29 @@
 
 ## What is this?
 
-**AI Course Agent** is a collection of **agent-loadable teaching skills** covering AI and machine learning topics. Each skill turns an agent into an interactive teacher that can:
+**AI Course Agent** defines **teaching methodology** for AI agents. LLMs already know the content — what they don't have is the ability to teach it effectively. Each skill in this project is a pedagogical framework that turns an agent from a knowledge dump into a Socratic teacher that can:
 
-- 📖 **Teach** concepts with adaptive explanations based on student level
-- 🎯 **Quiz** students with graded exercises and instant feedback
-- 🔍 **Answer** follow-up questions with deep contextual understanding
-- 💼 **Prepare** students for real-world interviews with curated question banks
-- 📚 **Recommend** external resources (papers, blogs, videos) for deeper learning
+- 📖 **Teach** concepts through dialogue, not monologue — adapting to student level in real time
+- 🎯 **Practice** with progressive hints, not answer keys — students discover, not memorize
+- 🔍 **Deepen** understanding through Socratic questioning — "why" before "how"
+- 💼 **Prepare** for interviews with realistic simulation — time pressure, follow-ups, scoring
+- 📚 **Recommend** resources by level — the right paper at the right time
 
 ## Why this project?
 
-Learning AI from static materials is frustrating. A student reading about Transformers can't ask "why does dividing by √d_k stabilize training?" and get an instant, context-aware answer. AI Course Agent bridges this gap by packaging expert knowledge into agent-executable teaching skills.
+LLMs know the answer to "why divide by √d_k?" — but without structure, they just recite facts. A great teacher doesn't dump knowledge. They hook curiosity, build intuition, check understanding, and adapt when the student struggles.
 
-| Static Learning | AI Course Agent |
+| Textbook / Static Material | AI Course Agent |
 |---|---|
-| Read-only materials | Interactive dialogue |
-| One-size-fits-all pace | Adaptive to student level |
-| Limited Q&A | 24/7 instant deep-dive |
-| No interview prep | Built-in question banks |
-| No resource curation | Curated reading lists |
+| "Here are the formulas" | "Let's discover why these formulas exist" |
+| "Read chapter 3" | "How familiar are you with this? Let me calibrate first" |
+| Answers in the back | Progressive hints that guide discovery |
+| Same pace for everyone | Three learning tracks, adaptive pacing |
+| No interview prep | Simulated interviews with scoring and feedback |
 
 ## Project Structure
 
-Each skill is a self-contained knowledge domain — not tied to any specific course or curriculum.
+Each skill is a **teaching framework**, not a knowledge base.
 
 ```
 ai-course-agent/
@@ -40,43 +40,39 @@ ai-course-agent/
 │   └── roadmap.md                     # Development roadmap
 ├── skills/
 │   └── transformer-architecture/       # Transformer & LLM Architecture
-│       ├── SKILL.md                    # Agent teaching rules & content map
-│       └── data/
-│           ├── reference.md            # Formulas, analogies, key facts
-│           ├── interview-bank.md       # Curated Q&A by category & difficulty
-│           ├── exercises.md            # Hands-on exercises with solutions
-│           └── resources.md            # Papers, blogs, videos, code repos
+│       ├── SKILL.md                    # Teaching methodology (persona, pacing, dialogue)
+│       ├── curriculum.md               # Topic sequence & learning tracks (16 lessons)
+│       ├── exercises.md                # Problem prompts with hint progressions
+│       ├── interview.md                # Interview strategy & what each question tests
+│       └── resources.md                # Curated external links
 ```
+
+> **Why no reference.md?** The LLM already knows the formulas. What it doesn't have is a teaching framework — pacing rules, dialogue patterns, when to slow down, what analogies work, how to check understanding. That's what these files provide.
 
 ## Available Skills
 
 ### Transformer & LLM Architecture
-> From attention mechanism to production LLM serving.
+> From attention mechanism to production LLM serving — taught by an actual teacher, not a textbook.
 
-| Topic | Coverage |
-|---|---|
-| Attention Mechanism | Q/K/V roles, scaled dot-product, √d_k scaling |
-| Multi-Head Attention | Head splitting, W^O projection, GQA & MQA |
-| Feed-Forward Network | Dimension expansion, activation functions, knowledge storage |
-| Positional Encoding | Sinusoidal, learned, RoPE, ALiBi, extrapolation |
-| Encoder-Decoder | Cross-Attention, BERT vs GPT vs T5 evolution |
-| GPT & Decoder-Only | Causal Mask, next-token prediction, BPE tokenization |
-| KV Cache & Inference | Acceleration, PagedAttention, memory cost analysis |
-| Modern LLM Design | RoPE, RMSNorm, SwiGLU, Pre-Norm, GQA |
-| Scaling Law & MoE | Chinchilla law, data scaling, MoE routing, DeepSeek case |
-| Attention Optimization | FlashAttention, sparse attention, linear attention |
-| Production Serving | Quantization, continuous batching, speculative decoding |
+**Teaching methodology** (`SKILL.md`): Socratic dialogue, adaptive pacing, three learning tracks (🟢 Beginner → 🔴 Advanced), understanding checks that test reasoning — not memorization.
 
-**Data files**: 10+ teaching topics · 32 interview Q&A · 3 exercises · 30+ external resources
+**Curriculum** (`curriculum.md`): 16 lessons across 3 tracks. Each lesson has a hook, key concepts, common misconceptions, and a bridge to the next topic.
+
+**Exercises** (`exercises.md`): 3 major exercises (causal mask implementation, KV cache memory calculation, full inference loop design) + 5 quick practice questions. Each with learning objectives and progressive hint chains.
+
+**Interview prep** (`interview.md`): 25+ questions across 5 categories. Strategy maps by level (Junior → Staff). Simulation tips for realistic interview pressure — time limits, follow-ups, scoring rubrics.
+
+**Resources** (`resources.md`): 30+ curated papers, blogs, videos, and code repositories.
 
 ## Current Status
 
 ### Phase 1 ✅
-- [x] Transformer & LLM Architecture skill (lightweight, agent-first design)
-- [x] 10+ teaching topics with formulas, analogies, and interview flags
-- [x] 32 curated interview Q&A across 6 categories (Junior→Staff)
-- [x] 3 hands-on exercises with detailed solutions
-- [x] Curated external resources (papers, blogs, videos, code repos)
+- [x] Transformer & LLM Architecture — complete teaching framework
+- [x] Socratic teaching methodology with adaptive pacing and 3 learning tracks
+- [x] 16-lesson curriculum with hooks, misconceptions, and bridges
+- [x] 3 hands-on exercises with learning objectives and hint progressions
+- [x] Interview strategy guide: 25+ questions across 5 categories, 4 difficulty levels
+- [x] 30+ curated external resources
 
 ### Phase 2 (Planned)
 - [ ] LLM Training Methods (Pretraining, SFT, RLHF, DPO)
@@ -97,21 +93,21 @@ ai-course-agent/
 
 1. Clone the repo
 2. Point your agent to any `SKILL.md` in `skills/<domain>/`
-3. The agent loads the skill and can immediately teach that topic
+3. The agent becomes a Socratic teacher for that domain
 
 ### For Learners
 
-1. Browse `data/reference.md` for formulas, analogies, and key facts
-2. Check `data/interview-bank.md` for real-world interview prep
-3. Explore `data/resources.md` for curated papers, blogs, and videos
-4. Try the exercises in `data/exercises.md`
+1. Tell the agent your level and what you want to learn
+2. Let it guide you through interactive lessons — ask questions, challenge ideas
+3. Switch to interview mode when you're ready to test yourself
+4. Try the exercises — the agent will give hints, not answers
 
 ## Design Philosophy
 
-- **Lightweight references, not textbooks.** The agent teaches from its own knowledge. Data files provide formulas, analogies, and precise facts — structured for quick lookup.
-- **Knowledge-domain organization.** Skills are organized by topic, not by course day or curriculum. Each skill stands alone.
+- **Teaching methodology, not knowledge base.** The LLM is the textbook. This project is the teaching degree.
+- **Socratic, not didactic.** Questions over recitations. Understanding checks over quizzes. Progressive hints over answer keys.
+- **Adaptive, not one-size-fits-all.** Three learning tracks. Pacing that responds to the student, not a syllabus.
 - **Practical, not academic.** Every concept connects to real engineering: why it matters, what breaks, how it's used in production.
-- **Interview-ready.** Core concepts are flagged for common interview questions with reference answers.
 
 ## Compatibility
 
@@ -133,25 +129,32 @@ Contributions welcome! If you have expertise in an AI domain and want to create 
 
 ## 中文说明
 
-**AI Course Agent** 是一个 AI 教学技能集合，将专业知识转化为 Agent 可执行的互动教学技能。
+**AI Course Agent** 定义 AI Agent 的**教学方法论**。LLM 已经具备知识——我们给它的是"怎么教"的能力。
 
-每个技能是一个独立的知识域，Agent 加载后可以：
+每个技能是一套教学框架，将 Agent 从知识复读机变成苏格拉底式教师：
 
-- 📖 根据学生水平自适应讲解概念
-- 🎯 用分级练习题测试并提供即时反馈
-- 🔍 深入回答追问
-- 💼 用精选面试题库帮助学生准备面试
-- 📚 推荐外部学习资源（论文、博客、视频）
+- 📖 通过对话教学，实时适应学生水平
+- 🎯 用渐进式提示引导练习，而非直接给答案
+- 🔍 苏格拉底式追问，理解"为什么"而非"是什么"
+- 💼 模拟真实面试场景，含时间压力、追问和评分
+- 📚 按水平推荐资源
+
+### 设计哲学
+
+- **教学方法论，不是知识库。** LLM 是教科书，本项目是教师资格证。
+- **苏格拉底式，不是说教式。** 提问优于复述。理解检查优于选择题。渐进提示优于答案页。
+- **自适应，不是一刀切。** 三个学习轨道。节奏跟学生走，不跟大纲走。
+- **实用导向，不是学术导向。** 每个概念落地到工程实践。
 
 ### 当前进度
 
-Phase 1 完成：Transformer 与 LLM 架构技能已构建，包含 10+ 教学主题、32 道分类面试题、3 个动手练习和精选外部资源。
+Phase 1 完成：Transformer 与 LLM 架构教学框架，包含 16 课时大纲、苏格拉底式方法论、3 个学习轨道、25+ 面试策略题。
 
 ### 快速开始
 
 1. Clone 仓库
 2. 将 Agent 指向 `skills/transformer-architecture/SKILL.md`
-3. Agent 加载技能后即可开始教学
+3. Agent 加载技能后即可成为互动教师
 
 ### 协议
 
