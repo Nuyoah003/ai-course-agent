@@ -1,6 +1,6 @@
 # 🤖 AI Course Agent
 
-> Turn your AI course PPTs into an interactive teaching system that agents can independently deliver.
+> Production-ready teaching skills for AI agents — transform expert knowledge into interactive learning experiences.
 
 [中文说明](#中文说明) | English
 
@@ -8,9 +8,7 @@
 
 ## What is this?
 
-**AI Course Agent** is an open-source project that transforms traditional AI/ML course materials (slides, lecture notes, exercises) into **Agent-deliverable teaching skills**. Instead of static PDFs or video recordings, students get a personalized, interactive learning experience powered by LLM agents.
-
-Each course day becomes a **Skill module** that an AI agent can load to:
+**AI Course Agent** is a collection of **agent-loadable teaching skills** covering AI and machine learning topics. Each skill turns an agent into an interactive teacher that can:
 
 - 📖 **Teach** concepts with adaptive explanations based on student level
 - 🎯 **Quiz** students with graded exercises and instant feedback
@@ -20,59 +18,77 @@ Each course day becomes a **Skill module** that an AI agent can load to:
 
 ## Why this project?
 
-Traditional AI education has a gap: **course materials are static, but learning is dynamic**. A student watching a 2-hour lecture on Transformers can't ask "why does dividing by √d_k stabilize training?" and get an instant, context-aware answer. AI Course Agent bridges this gap.
+Learning AI from static materials is frustrating. A student reading about Transformers can't ask "why does dividing by √d_k stabilize training?" and get an instant, context-aware answer. AI Course Agent bridges this gap by packaging expert knowledge into agent-executable teaching skills.
 
-| Traditional Course | AI Course Agent |
+| Static Learning | AI Course Agent |
 |---|---|
-| Static PPT/PDF | Interactive dialogue |
+| Read-only materials | Interactive dialogue |
 | One-size-fits-all pace | Adaptive to student level |
-| Limited Q&A (office hours) | 24/7 instant deep-dive |
-| No interview prep | Built-in question bank |
-| No external resource curation | Curated reading lists |
+| Limited Q&A | 24/7 instant deep-dive |
+| No interview prep | Built-in question banks |
+| No resource curation | Curated reading lists |
 
 ## Project Structure
 
-> Design principle: **Lightweight references, not textbooks.** The agent teaches from its own knowledge. Data files provide formulas, analogies, and precise facts — not long prose.
+Each skill is a self-contained knowledge domain — not tied to any specific course or curriculum.
 
 ```
 ai-course-agent/
-├── README.md                          # This file
+├── README.md
 ├── LICENSE                            # MIT
 ├── docs/
-│   └── roadmap.md                     # Project roadmap & phases
+│   └── roadmap.md                     # Development roadmap
 ├── skills/
-│   └── transformer-day6/              # Day 6: Transformer & Modern LLM Architecture
-│       ├── SKILL.md                   # Lightweight skill rules & content map
+│   └── transformer-architecture/       # Transformer & LLM Architecture
+│       ├── SKILL.md                    # Agent teaching rules & content map
 │       └── data/
-│           ├── reference.md           # Formulas, analogies, key facts (all topics)
-│           ├── interview-bank.md      # 32 curated Q&A by category & difficulty
-│           ├── exercises.md           # Hands-on exercises with solutions
-│           └── resources.md           # Papers, blogs, videos, code repos
+│           ├── reference.md            # Formulas, analogies, key facts
+│           ├── interview-bank.md       # Curated Q&A by category & difficulty
+│           ├── exercises.md            # Hands-on exercises with solutions
+│           └── resources.md            # Papers, blogs, videos, code repos
 ```
+
+## Available Skills
+
+### Transformer & LLM Architecture
+> From attention mechanism to production LLM serving.
+
+| Topic | Coverage |
+|---|---|
+| Attention Mechanism | Q/K/V roles, scaled dot-product, √d_k scaling |
+| Multi-Head Attention | Head splitting, W^O projection, GQA & MQA |
+| Feed-Forward Network | Dimension expansion, activation functions, knowledge storage |
+| Positional Encoding | Sinusoidal, learned, RoPE, ALiBi, extrapolation |
+| Encoder-Decoder | Cross-Attention, BERT vs GPT vs T5 evolution |
+| GPT & Decoder-Only | Causal Mask, next-token prediction, BPE tokenization |
+| KV Cache & Inference | Acceleration, PagedAttention, memory cost analysis |
+| Modern LLM Design | RoPE, RMSNorm, SwiGLU, Pre-Norm, GQA |
+| Scaling Law & MoE | Chinchilla law, data scaling, MoE routing, DeepSeek case |
+| Attention Optimization | FlashAttention, sparse attention, linear attention |
+| Production Serving | Quantization, continuous batching, speculative decoding |
+
+**Data files**: 10+ teaching topics · 32 interview Q&A · 3 exercises · 30+ external resources
 
 ## Current Status
 
-### Phase 1 ✅ (In Progress)
-
-- [x] Extract Day 6 Transformer PPT content (88 slides, 82 pages of lecture notes)
-- [x] Design project structure
-- [x] Write README
-- [x] Build Transformer Day 6 skill module (lightweight, 4 data files)
-- [x] 10 teaching topics with formulas, analogies, and interview flags
+### Phase 1 ✅
+- [x] Transformer & LLM Architecture skill (lightweight, agent-first design)
+- [x] 10+ teaching topics with formulas, analogies, and interview flags
 - [x] 32 curated interview Q&A across 6 categories (Junior→Staff)
 - [x] 3 hands-on exercises with detailed solutions
 - [x] Curated external resources (papers, blogs, videos, code repos)
 
 ### Phase 2 (Planned)
-
-- [ ] Extract remaining 8 course days (Day 1-5, 7-9)
-- [ ] Build skill modules for each day
-- [ ] Create a unified skill registry
+- [ ] LLM Training Methods (Pretraining, SFT, RLHF, DPO)
+- [ ] Computer Vision Foundations (CNN, ViT, diffusion models)
+- [ ] Deep Learning Fundamentals (backprop, optimization, regularization)
+- [ ] Sequential Models (RNN, LSTM, GRU, state-space models)
+- [ ] Prompt Engineering & LLM Applications
+- [ ] AI Agent Systems (tool use, planning, multi-agent)
 
 ### Phase 3 (Planned)
-
-- [ ] Interactive quiz engine
-- [ ] Progress tracking
+- [ ] Interactive quiz engine with adaptive difficulty
+- [ ] Student progress tracking
 - [ ] Multi-agent teaching pipeline
 
 ## Quick Start
@@ -80,19 +96,26 @@ ai-course-agent/
 ### For Agent Developers
 
 1. Clone the repo
-2. Point your agent to any `SKILL.md` in `skills/<day>/`
+2. Point your agent to any `SKILL.md` in `skills/<domain>/`
 3. The agent loads the skill and can immediately teach that topic
 
 ### For Learners
 
-1. Browse `data/reference.md` for formulas and analogies
-2. Check `data/interview-bank.md` for real-world interview prep (32 Q&A)
-3. Explore `data/resources.md` for papers, blogs, and videos
+1. Browse `data/reference.md` for formulas, analogies, and key facts
+2. Check `data/interview-bank.md` for real-world interview prep
+3. Explore `data/resources.md` for curated papers, blogs, and videos
 4. Try the exercises in `data/exercises.md`
+
+## Design Philosophy
+
+- **Lightweight references, not textbooks.** The agent teaches from its own knowledge. Data files provide formulas, analogies, and precise facts — structured for quick lookup.
+- **Knowledge-domain organization.** Skills are organized by topic, not by course day or curriculum. Each skill stands alone.
+- **Practical, not academic.** Every concept connects to real engineering: why it matters, what breaks, how it's used in production.
+- **Interview-ready.** Core concepts are flagged for common interview questions with reference answers.
 
 ## Compatibility
 
-Designed for use with any LLM agent framework that supports skill/prompt loading:
+Designed for any LLM agent framework that supports skill/prompt loading:
 - [OpenClaw](https://github.com/openclaw/openclaw)
 - [Claude](https://claude.ai) / [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 - [OpenAI GPT](https://platform.openai.com)
@@ -104,15 +127,15 @@ MIT — see [LICENSE](LICENSE)
 
 ## Contributing
 
-Contributions welcome! If you have AI course materials and want to convert them into interactive teaching skills, please open an issue to discuss.
+Contributions welcome! If you have expertise in an AI domain and want to create a teaching skill, please open an issue to discuss.
 
 ---
 
 ## 中文说明
 
-**AI Course Agent** 是一个开源项目，将传统AI/ML课程材料（PPT、讲稿笔记、练习题）转化为 **Agent可交付的教学技能**。学生不再面对静态PDF或录播视频，而是获得由LLM Agent驱动的个性化、互动式学习体验。
+**AI Course Agent** 是一个 AI 教学技能集合，将专业知识转化为 Agent 可执行的互动教学技能。
 
-每一天的课程变成一个 **Skill模块**，AI Agent加载后可以：
+每个技能是一个独立的知识域，Agent 加载后可以：
 
 - 📖 根据学生水平自适应讲解概念
 - 🎯 用分级练习题测试并提供即时反馈
@@ -122,13 +145,13 @@ Contributions welcome! If you have AI course materials and want to convert them 
 
 ### 当前进度
 
-Phase 1 完成：第六天Transformer课程Skill模块已构建完成，包含10个教学主题、32道分类面试题、3个动手练习和精选外部资源推荐。采用轻量设计——Agent靠自身知识教学，数据文件仅提供公式/类比/精确事实。
+Phase 1 完成：Transformer 与 LLM 架构技能已构建，包含 10+ 教学主题、32 道分类面试题、3 个动手练习和精选外部资源。
 
 ### 快速开始
 
-1. Clone仓库
-2. 将Agent指向 `skills/transformer-day6/SKILL.md`
-3. Agent加载技能后即可开始教学
+1. Clone 仓库
+2. 将 Agent 指向 `skills/transformer-architecture/SKILL.md`
+3. Agent 加载技能后即可开始教学
 
 ### 协议
 

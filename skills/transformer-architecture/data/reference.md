@@ -1,6 +1,8 @@
-# Transformer Day 6 — Reference Data
+# Transformer & LLM Architecture — Reference Data
 
-Quick-reference for teaching. Formulas, analogies, key facts. No long prose.
+Quick-reference for teaching. Formulas, analogies, key facts. Designed for agent-assisted instruction.
+
+> **Teaching philosophy**: This is a teacher's cheat sheet, not a textbook. Use these formulas and analogies as anchors. Fill in explanations with your own knowledge. When a student asks something not covered here, answer from your own understanding — the data files are a starting point, not a boundary.
 
 ---
 
@@ -196,3 +198,89 @@ Example: LLaMA-7B at 4K context ≈ 2 × 32 × 4096 × 4096 × 2 = ~2GB per requ
 6. Append token, repeat from step 2 (with KV Cache)
 
 **💼 Interview**: "Temperature vs Top-p?" → Temperature reshapes distribution (global). Top-p truncates distribution (local). Modern models chain both: Temperature first, then Top-p filter.
+
+---
+
+## 11. Attention Optimization {#attention-opt}
+
+### Why optimize attention? O(n²) is the bottleneck.
+
+For a 128K token sequence, the attention matrix has 16 billion entries. In FP16, that's 32 GB — for one layer, one head. No GPU can handle this naively.
+
+### FlashAttention (Tri Dao, 2022)
+
+**Core insight**: The attention matrix (n×n) is never materialized in HBM. Instead:
+1. **Tiling**: Split Q, K, V into blocks that fit in SRAM
+2. **Online softmax**: Compute softmax incrementally across tiles without storing the full matrix
+3. **Recomputation**: Recompute attention in backward pass instead of storing it
+
+**Result**: O(n²) memory → O(n). Exact attention, no approximation. 2-4× speedup. Used by GPT-4, LLaMA, and virtually all modern implementations.
+
+### Sparse Attention
+
+Don't compute all n² pairs. Patterns:
+- **Local sliding window**: Each token attends to ±w neighbors (e.g., Mistral 7B uses window size 4096)
+- **Dilated sliding window**: Spaced-out local attention (Longformer)
+- **Global tokens**: A few tokens attend to/from everything (BigBird, Longformer)
+- **Combination**: Sparse + dense for special tokens (Mistral: sliding window + global for layer-norm)
+
+### Linear / Kernel Attention
+
+Replace `softmax(QK^T)` with `φ(Q)·φ(K)^T` where φ is a kernel function.
+- Using associativity: `φ(Q)·(φ(K)^T·V)` → compute K^T·V first (d×d), then multiply by Q → O(n·d²) instead of O(n²·d)
+- When d << n, significant speedup
+- Trade-off: loses the "sharp" attention distribution that softmax provides
+- Used in: Performer, Linear Transformer, RWKV (RNN-style)
+
+### Grouped-Query Attention (GQA) & Multi-Query Attention (MQA)
+
+| Type | Q heads | K,V heads | Memory (relative) | Quality |
+|---|---|---|---|---|
+| MHA | h | h | 100% | Best |
+| GQA | h | g (g < h) | g/h | Very close to MHA |
+| MQA | h | 1 | 1/h | Small degradation |
+
+**Why GQA is popular**: LLaMA-2 70B uses GQA with g=8. Cuts KV Cache by 8× while retaining ~99% of MHA quality. Almost all production models use GQA now.
+
+**💼 Interview**: "FlashAttention — how does it save memory?" → Never materializes the full n×n attention matrix. Uses tiling + online softmax to compute exact attention in SRAM, block by block. Forward: O(n) memory. Backward: recomputes attention instead of storing.
+
+---
+
+## 12. Production Serving & Optimization {#serving}
+
+### Quantization
+
+Reduce model precision to save memory and increase throughput.
+
+| Method | Bits | How | Quality Impact |
+|---|---|---|---|
+| FP16 | 16 | Half precision throughout | None (training uses FP16/BF16) |
+| INT8 | 8 | Quantize weights ± activations | <0.5% loss |
+| INT4 (GPTQ, AWQ) | 4 | Group-wise quantization + calibration | 1-3% loss |
+| NF4 (QLoRA) | 4 | Non-uniform quantization (normal dist) | ~1% loss |
+
+**INT8 KV Cache**: Quantize cached K,V to INT8. Cuts KV Cache memory in half. Quality impact near zero because KV values are not as sensitive as weights.
+
+### Continuous Batching
+
+Traditional: wait for all requests in a batch to finish → start next batch. Problem: one long generation blocks short ones.
+
+**Continuous (in-flight) batching** (vLLM, TGI): dynamically add/remove requests from the batch. As soon as one request finishes, a new one joins. GPU utilization stays near 100%.
+
+### Speculative Decoding
+
+Use a small "draft model" (e.g., 0.5B params) to quickly generate k candidate tokens. Then the large model verifies all k in one forward pass. Accept correct tokens, discard + regenerate from the first mismatch.
+
+**Why it works**: Verification of k tokens takes the same time as generating 1 (one forward pass). If acceptance rate is 80% with k=5, you get ~4 free tokens per step → ~4× speedup without quality loss.
+
+### Model Parallelism Strategies
+
+| Strategy | How | Best For |
+|---|---|---|
+| Data Parallelism | Copy model to each GPU, split batch | Small models, many GPUs |
+| Tensor Parallelism | Split individual layers across GPUs | Single large model on multi-GPU |
+| Pipeline Parallelism | Different layers on different GPUs | Very deep models |
+| Expert Parallelism | Different experts on different GPUs | MoE models |
+| FSDP / ZeRO | Shard optimizer states, gradients, params | Distributed training |
+
+**💼 Interview**: "How do you serve a 70B model on a single 80GB GPU?" → 4-bit quantization (17.5GB model) + INT8 KV Cache + continuous batching + PagedAttention. With 8K context and moderate concurrency, feasible on one A100."
