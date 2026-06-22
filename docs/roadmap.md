@@ -1,40 +1,32 @@
 # Development Roadmap
 
-## Phase 1: Transformer & LLM Architecture ✅
+## Phase 1 ✅ — Core Teaching System
 
-Build a comprehensive, production-quality teaching skill covering the full Transformer and LLM stack.
+Complete, unified AI teaching framework.
 
 | Task | Status |
 |---|---|
-| Design project structure and conventions | ✅ Done |
-| Write README (bilingual EN/CN) | ✅ Done |
-| Build SKILL.md with teaching rules | ✅ Done |
-| Reference data: 10+ topics with formulas and analogies | ✅ Done |
-| Interview bank: 32 questions across 6 categories | ✅ Done |
-| Exercises: 3 hands-on with solutions | ✅ Done |
-| External resources: papers, blogs, videos, code | ✅ Done |
-| Extended content: FlashAttention, GQA/MQA, quantization, serving | ✅ Done |
+| Design teaching methodology (Socratic, adaptive pacing) | ✅ Done |
+| Build full AI curriculum map (7 domains × 3 levels) | ✅ Done |
+| Exercise design framework (5 types, hint progression, scaling) | ✅ Done |
+| Interview question design framework (16 patterns, scoring, follow-up) | ✅ Done |
+| Curated resources across all domains | ✅ Done |
+| README, license, documentation | ✅ Done |
 
-## Phase 2: Expand Knowledge Domains
-
-Add more teaching skills, each as a standalone, self-contained knowledge domain.
-
-### Priority Queue
-
-| Domain | Topics |
-|---|---|
-| LLM Training Methods | Pretraining objectives, SFT, RLHF, DPO, reward modeling, data preparation |
-| Deep Learning Fundamentals | Backpropagation, optimization (SGD/Adam/AdamW), regularization, normalization |
-| Computer Vision Foundations | CNN architectures, ViT, CLIP, diffusion models, object detection |
-| Sequential Models | RNN, LSTM, GRU, state-space models (Mamba), attention vs recurrence |
-| Prompt Engineering & LLM Apps | Prompt techniques, RAG, function calling, structured output, evaluation |
-| AI Agent Systems | Tool use, planning (ReAct, Tree-of-Thought), multi-agent, memory |
-
-## Phase 3: Interactive Platform
+## Phase 2 (Planned) — Enhanced Content
 
 | Feature | Description |
 |---|---|
-| Adaptive quiz engine | Difficulty scales with student performance |
-| Progress tracking | Per-topic mastery tracking |
-| Multi-agent pipeline | Lecturer + tutor + evaluator agents |
-| Web UI | Self-paced learning interface |
+| Domain-specific resource packs | Deeper paper/blog/code lists per domain (CV, NLP, Agents, etc.) |
+| More exercise inspiration | Additional example exercises per domain to enrich the framework |
+| Case studies | Real-world examples: "How Company X deployed model Y" |
+| Beginner-friendly glossary | Jargon-free explanations of key terms |
+
+## Phase 3 (Planned) — Interactive Features
+
+| Feature | Description |
+|---|---|
+| Progress tracking | Per-domain mastery tracking for repeat students |
+| Learning paths | Pre-defined course sequences (e.g., "ML Engineer in 30 days") |
+| Multi-agent mode | Different agents for teaching, quizzing, and mentoring |
+| Web UI | Self-paced interactive learning interface |

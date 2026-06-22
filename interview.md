@@ -1,6 +1,6 @@
 # Interview Question Design Framework
 
-> This file teaches the agent **how to construct great interview questions** for any Transformer topic — not which specific questions to ask. The agent should generate fresh questions dynamically based on the topic, student level, and conversation context.
+> This file teaches the agent **how to construct great interview questions** for ANY AI/ML topic — not which specific questions to ask. The agent should generate fresh questions dynamically based on the domain, student level, and conversation context.
 
 ---
 
@@ -32,7 +32,7 @@ A good question tests **understanding**, not **memorization**. If the student ca
 
 Use these patterns to generate questions for ANY topic in the curriculum. Never ask the same question twice — remix the archetypes.
 
-### Category A: Fundamentals — "Do you really understand it?"
+### Category A: Conceptual Understanding — "Do you really get it?"
 
 **Pattern 1: "Explain it to a beginner"**
 > "Explain [concept] to someone who has never heard of it. No jargon, no math. Use an analogy."
@@ -40,118 +40,118 @@ Use these patterns to generate questions for ANY topic in the curriculum. Never 
 What this tests: Deep understanding. If they can't simplify it, they don't fully get it.
 
 **Pattern 2: "What if we remove X?"**
-> "What would happen if we removed [component] from [architecture]? What would break first? Could we work around it?"
+> "What would happen if we removed [component] from [system]? What would break first? Could we work around it?"
 
 What this tests: Understanding of each component's purpose in the system.
 
-**Pattern 3: "Design it differently"**
+**Pattern 3: "Why does this work?"**
+> "[Technique] is the standard approach. But WHY does it work? What's the intuition behind it?"
+
+What this tests: Depth beyond surface knowledge. Can they articulate the underlying principle?
+
+### Category B: Architecture & Design — "Can you think in systems?"
+
+**Pattern 4: "Trace the data"**
+> "Take [input] and trace it through the entire [system]. At each step: what happens? What's the shape? Why this step?"
+
+What this tests: End-to-end mental model. Weak candidates can name components but can't trace data flow.
+
+**Pattern 5: "Design it differently"**
 > "Instead of [standard approach], how would you achieve the same goal with [constraint]?"
 
 What this tests: First-principles thinking. Can they separate the goal from the implementation?
 
-**Pattern 4: "What does the number mean?"**
-> "A model has d_model=4096, h=32. What does this tell you? Walk me through the computation that connects these numbers."
-
-What this tests: Can they reason about hyperparameters, not just name them?
-
-### Category B: Architecture — "Can you think in systems?"
-
-**Pattern 5: "Trace the data"**
-> "Take a single token 'hello' and trace its path through [architecture]. At each step: what's the shape? What operation is applied? Why?"
-
-What this tests: End-to-end mental model. Weak candidates can name components but can't trace data.
-
-**Pattern 6: "Debug the training"**
-> "You're training a Transformer and the loss curve looks like [describe anomaly]. What are your top 3 hypotheses? How would you test each?"
-
-What this tests: Practical debugging instinct. Connects theory to observable symptoms.
-
-**Pattern 7: "Compare architectures"**
-> "[Architecture A] vs [Architecture B]: When would you choose one over the other? Give a concrete scenario."
+**Pattern 6: "Compare approaches"**
+> "[Approach A] vs [Approach B]: When would you choose one over the other? Give a concrete scenario."
 
 What this tests: Design judgment. Can they articulate non-obvious trade-offs?
 
-**Pattern 8: "Justify every design choice"**
-> "Why does [model] use [technique]? What would the alternative be? Why didn't they choose it?"
+**Pattern 7: "Justify the design"**
+> "Why does [system/model] use [technique]? What would the alternative be? Why wasn't it chosen?"
 
 What this tests: Understanding of design rationale, not just design description.
 
-### Category C: Inference & Systems — "Can you make it work in production?"
+### Category C: Engineering & Production — "Can you make it real?"
 
-**Pattern 9: "Calculate the memory"**
-> "Here are [model specs]. You have [hardware specs]. You need to serve [workload]. Walk me through the memory budget. Where are the bottlenecks? What optimizations would you apply?"
+**Pattern 8: "Estimate the resources"**
+> "Here are [system specs]. You have [hardware constraints]. You need to serve [workload]. Walk through the resource budget. Where are the bottlenecks?"
 
 What this tests: Quantitative reasoning. Can they translate architecture to hardware constraints?
 
-**Pattern 10: "Optimize the bottleneck"**
-> "You've profiled inference and [component] is the bottleneck taking 60% of the time. What do you try?"
+**Pattern 9: "Optimize the bottleneck"**
+> "You've profiled [system] and [component] is the bottleneck taking 60% of the time. What do you try?"
 
 What this tests: Understanding of where real-world bottlenecks live and how to address them.
 
-**Pattern 11: "Design the serving system"**
-> "You have [model, hardware, latency SLA, throughput target]. Design the serving architecture. Be specific about batching, quantization, parallelism."
+**Pattern 10: "Design the deployment"**
+> "You have [system, hardware, latency SLA, throughput target]. Design the serving architecture."
 
 What this tests: Production engineering judgment. Can they make concrete design decisions?
 
-### Category D: Training & Scale — "Do you understand what happens at scale?"
+### Category D: Training & Data — "Do you understand what happens at scale?"
 
-**Pattern 12: "Predict the scaling behavior"**
-> "If you double [resource] for [model], what would you expect to happen to [metric]? Why? What could go wrong?"
+**Pattern 11: "Predict the scaling behavior"**
+> "If you double [resource] for [system], what would you expect to happen to [metric]? Why? What could go wrong?"
 
-What this tests: Understanding of scaling laws and their practical implications.
+What this tests: Understanding of scaling behavior and its practical implications.
 
-**Pattern 13: "Diagnose the instability"**
-> "At step [N] of training, you observe [symptom]. What's happening? How do you fix it without restarting from scratch?"
+**Pattern 12: "Diagnose the problem"**
+> "At [stage] of [process], you observe [symptom]. What's happening? How do you fix it?"
 
-What this tests: Large-scale training experience. Connects theory to real failure modes.
+What this tests: Practical debugging instinct. Connects theory to observable symptoms.
 
-**Pattern 14: "Data strategy"**
-> "You're training a [type] model but only have [X] high-quality tokens. What's your data strategy? Be specific about sources, filtering, and mixing ratios."
+**Pattern 13: "Data strategy"**
+> "You're building a [system] but only have [X] quality data points. What's your data strategy? Sources, cleaning, augmentation?"
 
-What this tests: Understanding that data is as important as architecture at scale.
+What this tests: Understanding that data is as important as algorithms.
 
-### Category E: Position Encoding & Context — "How far can it see?"
+### Category E: Problem Solving & Debugging — "Can you handle the unexpected?"
 
-**Pattern 15: "Extrapolate the context"**
-> "The model was trained on [X]K context. You need to deploy it at [Y]K. What's your approach? What are the risks?"
+**Pattern 14: "Something is wrong"**
+> "Your [system] was working fine yesterday. Today, [symptom]. What's your investigation process? Top 3 hypotheses?"
 
-What this tests: Understanding of position encoding mechanisms and their limitations.
+What this tests: Structured debugging approach. Can they systematically narrow down causes?
 
-**Pattern 16: "Why position matters"**
-> "If you removed position encoding entirely from a Transformer, what task would it still perform perfectly? What task would break completely? Why?"
+**Pattern 15: "Edge case attack"**
+> "[System] works great on [normal case]. Give me 3 edge cases where it would fail. How would you fix each?"
 
-What this tests: Fundamental understanding of why Transformers need position information.
+What this tests: Anticipating failure modes. Understanding the limits of an approach.
+
+**Pattern 16: "Redesign under constraint"**
+> "[System] works but needs [new requirement] with [constraint]. What changes? What's the hardest part?"
+
+What this tests: Adaptability. Can they evolve a design without starting from scratch?
 
 ---
 
 ## Difficulty Calibration
 
 ### Junior Level
-- Start with Patterns 1, 4, 5
+- Start with Patterns 1, 3, 4
 - Single-step reasoning: one concept at a time
-- No production or scaling questions
+- No deep production or scaling questions
 - Accept clear explanations; don't push for edge cases
 - Scoring: clarity > depth
 
 ### Mid-Level
-- Use Patterns 2, 7, 9, 11
+- Use Patterns 2, 6, 9, 14
 - Multi-step reasoning: connect 2-3 concepts
-- Basic inference questions (KV cache, batching, sampling)
+- Basic deployment questions (batching, monitoring, common failures)
 - Push for trade-offs: "X is good, but what's the cost?"
 - Scoring: depth > breadth
 
 ### Senior Level
-- Use Patterns 3, 6, 10, 13
-- Systems thinking: architecture + training + serving together
+- Use Patterns 5, 8, 10, 12
+- Systems thinking: design + training + deployment together
 - Debugging scenarios with realistic ambiguity
-- Push for production experience: "Tell me about a time you actually did this"
+- Push for experience: "Tell me about a time you actually did this"
 - Scoring: judgment > knowledge
 
 ### Staff / Principal
-- Use Patterns 8, 12, 14, 15
+- Use Patterns 7, 11, 13, 15, 16
 - Design decisions with incomplete information
 - Research awareness: "Where does the field go from here?"
-- Push for novel thinking: "What would you change about the Transformer?"
+- Push for novel thinking: "What would you change about the current approach?"
 - Scoring: insight > experience
 
 ---

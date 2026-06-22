@@ -112,16 +112,15 @@ Every exercise must serve a clear learning objective. If you can't state why an 
 
 When generating exercises, ask yourself: **"What should the student be able to DO after mastering this topic?"**
 
-| Topic | "After this, they should be able to..." |
+| Domain | Example: "After this, they should be able to..." |
 |---|---|
-| Attention | Compute attention by hand for a 3-token sequence and explain each step |
-| Multi-Head | Explain why different heads learn different patterns without explicit instruction |
-| KV Cache | Calculate memory usage for any model config and identify when it exceeds GPU memory |
-| RoPE vs Sinusoidal | Choose the right position encoding given a context length requirement |
-| FlashAttention | Explain the memory bottleneck and the tiling solution in plain language |
-| Scaling Law | Estimate the compute required to train a model of given size and data budget |
-| MoE | Explain why load balancing is critical and what happens without it |
-| Sampling | Configure temperature + top-p + top-k for different use cases (code, chat, creative) |
+| ML Fundamentals | Diagnose whether a model is overfitting or underfitting from a learning curve |
+| Deep Learning | Implement backpropagation by hand for a 2-layer network |
+| Computer Vision | Explain why a CNN detects edges in early layers and objects in later layers |
+| NLP & LLMs | Trace a token through a Transformer and compute attention weights by hand |
+| Training | Choose between full fine-tuning and LoRA given a use case and budget |
+| Production | Estimate GPU memory and serving cost for a given model and workload |
+| Agents | Design a RAG pipeline for a specific knowledge domain |
 
 ---
 
@@ -139,32 +138,43 @@ After exercises, the agent learns where the student struggles. Use that informat
 
 ---
 
-## Extended Exercise Library (Inspiration Only)
+## Exercise Inspiration by Domain
 
-These are **examples** of what the framework can generate — not a fixed exercise bank. The agent should create fresh exercises for each interaction.
+These are **examples** of what the framework can generate — not a fixed bank. The agent creates fresh exercises for each interaction, adapting to the student's current domain and level.
 
-### Attention & Multi-Head
-- "Hand-compute the attention weights for a 3-token sequence: ['I', 'love', 'ML']. Use d_k=2. Make up reasonable Q, K, V values."
-- "Implement multi-head attention with h=2, d_model=8. Show the shapes at every step."
-- "A student claims 'multi-head attention is just running the same thing 8 times.' Is this accurate? Explain."
-- "Design an experiment to determine what each attention head learns. How would you test your hypothesis?"
+### ML Fundamentals
+- Type 2/🟢: "A model has 95% training accuracy and 75% test accuracy. Diagnose. What do you try first?"
+- Type 4/🟡: "Your validation loss starts increasing at epoch 30. Training loss keeps decreasing. What's happening?"
+- Type 5/🟢: "Explain bias-variance tradeoff to a product manager who's never taken a stats class."
 
-### KV Cache & Inference
-- "LLaMA-2 7B: 32 layers, 32 heads, d_head=128. Prompt: 1000 tokens. Compute KV cache memory at token 1000 and token 2000."
-- "You're serving a model with continuous batching. 50 requests arrive at 1/sec, each generating ~200 tokens. Design the batching strategy."
-- "A user reports 'the model gets slower the longer the conversation goes.' Diagnose and fix."
+### Deep Learning
+- Type 1/🟡: "Implement a 2-layer MLP from scratch (just NumPy). Train it on XOR. Why does it need the hidden layer?"
+- Type 4/🟡: "Your ReLU network has 90% dead neurons after training. Why? How do you fix it?"
+- Type 3/🔴: "Design a normalization strategy for a very deep network (100+ layers). Justify every choice."
 
-### Architecture & Design
-- "You're building a Transformer for DNA sequence classification (4-letter alphabet, long sequences). What would you change from the standard architecture?"
-- "Design a hybrid model that uses attention for short-range dependencies and state-space layers for long-range. Justify your design."
-- "Given a 10ms latency budget for token generation, what's the maximum model size you can serve on a single A100? Show your work."
+### Computer Vision
+- Type 5/🟢: "Explain convolution to someone who only knows basic image editing."
+- Type 2/🟡: "Input: 224×224×3 → Conv(3×3, 64 filters, stride 2) → Conv(3×3, 128, stride 2). What's the output shape? Parameter count?"
+- Type 3/🔴: "Design a lightweight vision model for a mobile phone. Latency budget: 10ms per frame."
 
-### Training & Scale
-- "You're training a 1B model. At step 10K, the loss spikes 5× then recovers. You're using AdamW. What happened? Top 3 hypotheses."
-- "Estimate the cost to train a 70B model from scratch (compute, time, money). What's the minimum viable budget?"
-- "Your 7B model on 2T tokens is underperforming a competitor's 7B model on 2T tokens. What do you investigate? (Hint: it's probably not the architecture.)"
+### NLP & Language Models
+- Type 1/🟡: "Implement scaled dot-product attention in 10 lines or fewer. Test with random tensors."
+- Type 2/🟡: "LLaMA-2 7B, 32 layers, 32 heads, d_head=128, FP16. Compute KV cache memory for 8000 tokens."
+- Type 4/🔴: "Your fine-tuned LLM generates repetitive text in long outputs. Diagnose and fix."
 
-### Position Encoding
-- "Implement rotary position encoding for a single query vector. Show the rotation for position 3."
-- "A model with sinusoidal PE can't generalize past 2048 tokens. Why? Propose two fixes."
-- "Compare RoPE and ALiBi: when would you choose one over the other? What does each struggle with?"
+### Training & Fine-tuning
+- Type 2/🟡: "You have a 7B model and 10K instruction examples. Should you full fine-tune or LoRA? Estimate GPU memory for both."
+- Type 4/🔴: "During training, your loss suddenly becomes NaN at step 15,432. Investigation process?"
+- Type 3/🔴: "Design a data mixing strategy for a bilingual (Chinese + English) model. How would you verify it works?"
+
+### Production & MLOps
+- Type 3/🟡: "Design a monitoring dashboard for a production ML model. What metrics? What alerts?"
+- Type 2/🔴: "Serving a 13B model in FP16 with 4K context on an A100 (80GB). How many concurrent users? Show your work."
+- Type 4/🔴: "Model accuracy dropped from 92% to 87% overnight. No code changes. What do you check first?"
+
+### AI Agents
+- Type 3/🟡: "Design a customer support agent that can: answer FAQs, look up orders, escalate to human. What tools does it need?"
+- Type 5/🟢: "Explain RAG to someone who's only used ChatGPT. When would they need it?"
+- Type 4/🔴: "Your agent keeps hallucinating tool call parameters. The tools exist but it invents the wrong arguments. Fix?"
+
+> **Reminder**: These are illustrations. The real power is in the framework — the agent generates exercises dynamically for any topic the student is currently learning.
